@@ -4,14 +4,14 @@ local redis = "7.0.15";
 local nginx = "1.30.7";
 local nats = "2.10";
 local postgresql = "16-bullseye";
-local platform = '26.10.01';
+local platform = '26.12.01';
 local go = '1.26';
 local python = '3.12-slim-bookworm';
 local debian = 'bookworm-slim';
 local playwright = 'v1.48.2-jammy';
 local store_publisher = 'stable-346';
-local distro_default = "bookworm";
-local distros = ['bookworm', 'buster'];
+local distro_default = "trixie";
+local distros = ['trixie', 'bookworm'];
 local dind = '20.10.21-dind';
 
 local platform_image(distro) = 'syncloud/platform-' + distro + ':' + platform;

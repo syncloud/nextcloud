@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const fullDomain = process.env.PLAYWRIGHT_FULL_DOMAIN ?? 'bookworm.com'
+const fullDomain = process.env.PLAYWRIGHT_FULL_DOMAIN ?? 'trixie.com'
 const appDomain = process.env.PLAYWRIGHT_APP_DOMAIN ?? `nextcloud.${fullDomain}`
 const artifactDir = process.env.PLAYWRIGHT_ARTIFACT_DIR ?? 'artifact'
 
