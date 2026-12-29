@@ -610,7 +610,11 @@ func (i *Installer) StorageChange() error {
 	if err := i.prepareStorage(storageDir); err != nil {
 		return err
 	}
-	if _, err := i.occ.Run("config:system:delete", "instanceid"); err != nil {
+	instanceId, err := generateInstanceId()
+	if err != nil {
+		return err
+	}
+	if _, err := i.occ.Run("config:system:set", "instanceid", "--value="+instanceId); err != nil {
 		return err
 	}
 	if _, err := i.executor.Run("systemctl", "restart", "snap."+App+".php-fpm.service"); err != nil {
