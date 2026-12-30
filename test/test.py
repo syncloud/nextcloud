@@ -279,6 +279,12 @@ def test_storage_change_event(device):
     device.run_ssh('snap run nextcloud.storage-change > {0}/storage-change.log'.format(TMP_DIR))
 
 
+def test_web_works_after_storage_change(device, app_domain):
+    device.run_ssh('snap run nextcloud.storage-change > {0}/storage-change.web.log'.format(TMP_DIR))
+    url = 'https://{0}/status.php'.format(app_domain)
+    wait_for_response(requests.session(), url, lambda r: r.status_code == 200, attempts=6)
+
+
 def test_access_change_event(device):
     device.run_ssh('snap run nextcloud.access-change > {0}/access-change.log'.format(TMP_DIR))
 

@@ -24,6 +24,19 @@ func generateHexSecret() (string, error) {
 	return hex.EncodeToString(b), nil
 }
 
+const instanceIdChars = "abcdefghijklmnopqrstuvwxyz0123456789"
+
+func generateInstanceId() (string, error) {
+	b := make([]byte, 10)
+	if _, err := rand.Read(b); err != nil {
+		return "", err
+	}
+	for n, v := range b {
+		b[n] = instanceIdChars[int(v)%len(instanceIdChars)]
+	}
+	return "oc" + string(b), nil
+}
+
 func loadOrCreateSignalingSecrets(path string) (*SignalingSecrets, error) {
 	if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
 		return createSignalingSecrets(path)
